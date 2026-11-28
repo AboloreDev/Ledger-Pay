@@ -2,6 +2,7 @@ package com.abolore.ledger_pay.auth.service;
 
 import java.util.Locale;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -16,7 +17,8 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JWTService jwtService;
 
-    public AuthService(AuthenticationManager authenticationManager, JWTService jwtService) {
+    public AuthService(@Qualifier("adminAuthenticationManager") AuthenticationManager authenticationManager,
+            JWTService jwtService) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
     }

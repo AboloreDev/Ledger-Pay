@@ -10,4 +10,6 @@ import com.abolore.ledger_pay.reconciliation.entity.ReconciliationResult;
 public interface ReconciliationResultRepository extends JpaRepository<ReconciliationResult, UUID> {
 
     List<ReconciliationResult> findByReconciliationRun_Id(UUID reconciliationRunId);
+
+    List<ReconciliationResult> findByReconciliationRun_IdAndReconciliationRun_Merchant_Id(UUID runId, UUID merchantId);
 }

@@ -51,7 +51,11 @@ public enum ErrorCode {
     INVALID_MERCHANT_STATUS(HttpStatus.BAD_GATEWAY, "Invalid Status"),
 
     // Hashing Error
-    INCORRECT_HASHING_ALGORITHM(HttpStatus.FORBIDDEN, "SHA-256 algorithm unavailable");
+    INCORRECT_HASHING_ALGORITHM(HttpStatus.FORBIDDEN, "SHA-256 algorithm unavailable"),
+
+    // RECONCILIATION
+    INVALID_RECONCILIATION_PERIOD(HttpStatus.BAD_REQUEST, "Invalid Reconciliation time frame"),
+    RUN_AND_MERCHANT_NOT_FOUND(HttpStatus.NOT_FOUND, "Run not found for this merchant data");
 
     private final HttpStatus status;
     private final String title;

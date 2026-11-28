@@ -5,14 +5,14 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.abolore.ledger_pay.reconciliation.entity.JournalReconcliationResult;
-import com.abolore.ledger_pay.reconciliation.entity.PaymentMatchingResult;
-import com.abolore.ledger_pay.reconciliation.entity.PaymentMatchingSummary;
+import com.abolore.ledger_pay.reconciliation.dto.journal.JournalReconcliationResult;
+import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingResult;
+import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingSummary;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationResultFactory;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRecordType;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationResult;
-import com.abolore.ledger_pay.reconciliation.entity.ReconciliationResultFactory;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRun;
-import com.abolore.ledger_pay.reconciliation.entity.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationResultRepository;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationRunRepository;
 

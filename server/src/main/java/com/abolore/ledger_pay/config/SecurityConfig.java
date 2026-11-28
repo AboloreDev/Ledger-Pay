@@ -3,13 +3,11 @@ package com.abolore.ledger_pay.config;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -21,8 +19,8 @@ public class SecurityConfig {
 
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,
-                        JwtAuthenticationConverter jwtAuthenticationConverter,
-                        @Qualifier("merchantAuthenticationManager") AuthenticationManager merchantAuthenticationManager)
+                        MerchantAwareJwtAuthenticationConverter merchantAwareJwtAuthenticationConverter,
+                        @Qualifier("merchantApiKeyAuthenticationManager") AuthenticationManager merchantAuthenticationManager)
                         throws Exception {
 
                 httpSecurity
@@ -36,9 +34,10 @@ public class SecurityConfig {
 
                                                 .requestMatchers(
                                                                 "/api/v1/auth/login",
-                                                                "/api/v1/merchants/register",
-                                                                "/api/v1/merchants/me",
-                                                                "/api/v1/webhooks/**",
+                                                                "/api/v1/merchants/register-merchant",
+                                                                "/api/v1/merchants//register-api-key",
+                                                                "/api/v1/merchants/login-merchant",
+                                                                "/api/webhooks/**",
                                                                 "/api/v1/ledger-pay/actuator/health")
                                                 .permitAll()
 
@@ -56,6 +55,7 @@ public class SecurityConfig {
                                                 // Shared payment and journal endpoints
                                                 .requestMatchers(
                                                                 "/api/v1/payments/**",
+                                                                "/api/v1/merchants/me",
                                                                 "/api/v1/journals/**")
                                                 .hasAnyRole("ADMIN", "MERCHANT")
 
@@ -63,7 +63,7 @@ public class SecurityConfig {
                                 .oauth2ResourceServer(
                                                 oauth2 -> oauth2.jwt(
                                                                 jwt -> jwt.jwtAuthenticationConverter(
-                                                                                jwtAuthenticationConverter)));
+                                                                                merchantAwareJwtAuthenticationConverter)));
 
                 return httpSecurity.build();
         }

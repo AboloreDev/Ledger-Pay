@@ -4,7 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import com.abolore.ledger_pay.reconciliation.dto.ReconciliationRunResponse;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationRunResponse;
 import com.abolore.ledger_pay.reconciliation.mapper.ReconciliationRunMapper;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationRunRepository;
 

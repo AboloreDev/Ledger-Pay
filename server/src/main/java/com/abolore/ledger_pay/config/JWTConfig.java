@@ -15,35 +15,59 @@ import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
-import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.jwk.KeyUse;
+import com.nimbusds.jose.jwk.OctetSequenceKey;
+import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
+import com.nimbusds.jose.jwk.source.JWKSource;
+import com.nimbusds.jose.proc.SecurityContext;
 
 @Configuration
 public class JWTConfig {
 
-    @Bean
-    public JwtEncoder jwtEncoder(
-            @Value("${app.jwt.secret}") String secret) {
+        @Bean
+        public JwtEncoder jwtEncoder(
+                        @Value("${app.jwt.secret}") String secret) {
 
-        SecretKey sk = new SecretKeySpec(
-                Base64.getDecoder().decode(secret),
-                "HmacSHA256");
+                SecretKey secretKey = createSecretKey(secret);
 
-        return new NimbusJwtEncoder(new ImmutableSecret<>(sk));
-    }
+                OctetSequenceKey jwk = new OctetSequenceKey.Builder(secretKey)
+                                .keyUse(KeyUse.SIGNATURE)
+                                .algorithm(JWSAlgorithm.HS256)
+                                .build();
 
-    @Bean
-    public JwtDecoder jwtDecoder(
-            @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.issuer}") String issuer) {
+                JWKSource<SecurityContext> jwkSource = new ImmutableJWKSet<>(new JWKSet(jwk));
 
-        SecretKey sk = new SecretKeySpec(
-                Base64.getDecoder().decode(secret), "HmacSHA256");
+                return new NimbusJwtEncoder(jwkSource);
+        }
 
-        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(sk)
-                .macAlgorithm(MacAlgorithm.HS256).build();
+        @Bean
+        public JwtDecoder jwtDecoder(
+                        @Value("${app.jwt.secret}") String secret,
+                        @Value("${app.jwt.issuer}") String issuer) {
 
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
+                SecretKey secretKey = createSecretKey(secret);
 
-        return decoder;
-    }
+                NimbusJwtDecoder decoder = NimbusJwtDecoder
+                                .withSecretKey(secretKey)
+                                .macAlgorithm(MacAlgorithm.HS256)
+                                .build();
+
+                decoder.setJwtValidator(
+                                JwtValidators.createDefaultWithIssuer(issuer));
+
+                return decoder;
+        }
+
+        private SecretKey createSecretKey(String secret) {
+                byte[] decodedSecret = Base64.getDecoder().decode(secret);
+
+                if (decodedSecret.length < 32) {
+                        throw new IllegalArgumentException(
+                                        "JWT secret must contain at least 32 decoded bytes for HS256");
+                }
+
+                return new SecretKeySpec(decodedSecret, "HmacSHA256");
+        }
 }

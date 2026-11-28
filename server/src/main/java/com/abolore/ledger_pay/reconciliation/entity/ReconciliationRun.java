@@ -3,13 +3,18 @@ package com.abolore.ledger_pay.reconciliation.entity;
 import java.time.Instant;
 import java.util.UUID;
 
+import com.abolore.ledger_pay.merchants.entity.Merchant;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -73,6 +78,10 @@ public class ReconciliationRun {
     @Column(name = "initiated_by")
     private String initiatedBy;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "merchant_id")
+    private Merchant merchant;
+
     public static class Builder {
         private UUID id;
         private String provider;
@@ -92,6 +101,7 @@ public class ReconciliationRun {
         private String failureReason;
         private ReconciliationTriggerType triggerType;
         private String initiatedBy;
+        private Merchant merchant;
 
         public ReconciliationRun build() {
             return new ReconciliationRun(this);
@@ -186,6 +196,11 @@ public class ReconciliationRun {
             this.initiatedBy = initiatedBy;
             return this;
         }
+
+        public Builder setMerchant(Merchant merchant) {
+            this.merchant = merchant;
+            return this;
+        }
     }
 
     public ReconciliationRun() {
@@ -210,11 +225,11 @@ public class ReconciliationRun {
         this.failureReason = builder.failureReason;
         this.triggerType = builder.triggerType;
         this.initiatedBy = builder.initiatedBy;
+        this.merchant = builder.merchant;
     }
 
     public static ReconciliationRun create(String provider, Instant periodStart,
-            Instant periodEnd,
-            ReconciliationTriggerType reconciliationTriggerType, String initiatedBy) {
+            Instant periodEnd, ReconciliationTriggerType reconciliationTriggerType, String initiatedBy) {
 
         if (periodStart == null || periodEnd == null ||
                 !periodStart.isBefore(periodEnd)) {
@@ -237,6 +252,42 @@ public class ReconciliationRun {
                 .setInvalidJournals(0)
                 .setTriggerType(reconciliationTriggerType)
                 .setInitiatedBy(initiatedBy)
+                .build();
+
+        return run;
+    }
+
+    public static ReconciliationRun create(String provider, Instant periodStart,
+            Instant periodEnd, ReconciliationTriggerType reconciliationTriggerType, String initiatedBy,
+            Merchant merchant) {
+
+        if (periodStart == null || periodEnd == null ||
+                !periodStart.isBefore(periodEnd)) {
+            throw new IllegalArgumentException(
+                    "Invalid reconciliation period");
+        }
+
+        if (merchant == null) {
+            throw new IllegalArgumentException(
+                    "Merchant cannot be null for merchant-specific reconciliation run");
+        }
+
+        ReconciliationRun run = new ReconciliationRun.Builder()
+                .setProvider(provider)
+                .setPeriodStart(periodStart)
+                .setPeriodEnd(periodEnd)
+                .setStatus(ReconciliationRunStatus.PENDING)
+                .setTotalProviderTransactions(0)
+                .setTotalInternalPayments(0)
+                .setMatchedCount(0)
+                .setDiscrepancyCount(0)
+                .setCreatedAt(Instant.now())
+                .setJournalsChecked(0)
+                .setValidJournals(0)
+                .setInvalidJournals(0)
+                .setTriggerType(reconciliationTriggerType)
+                .setInitiatedBy(initiatedBy)
+                .setMerchant(merchant)
                 .build();
 
         return run;
@@ -357,6 +408,10 @@ public class ReconciliationRun {
 
     public String getInitiatedBy() {
         return initiatedBy;
+    }
+
+    public Merchant getMerchant() {
+        return merchant;
     }
 
 }

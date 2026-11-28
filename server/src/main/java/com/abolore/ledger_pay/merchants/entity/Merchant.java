@@ -32,6 +32,13 @@ public class Merchant {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(name = "password_hash", nullable = false, length = 255)
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private MerchantRole role;
+
     protected Merchant() {
     }
 
@@ -41,6 +48,8 @@ public class Merchant {
         private String email;
         private MerchantStatus status;
         private Instant createdAt;
+        private String password;
+        private MerchantRole role;
 
         public Builder setId(UUID id) {
             this.id = id;
@@ -67,6 +76,16 @@ public class Merchant {
             return this;
         }
 
+        public Builder setPassword(String password) {
+            this.password = password;
+            return this;
+        }
+
+        public Builder setRole(MerchantRole role) {
+            this.role = role;
+            return this;
+        }
+
         public Merchant build() {
             return new Merchant(this);
         }
@@ -78,6 +97,8 @@ public class Merchant {
         this.email = builder.email;
         this.status = builder.status;
         this.createdAt = builder.createdAt;
+        this.password = builder.password;
+        this.role = builder.role != null ? builder.role : MerchantRole.MERCHANT;
     }
 
     public static Merchant create(String name, String email) {
@@ -86,6 +107,18 @@ public class Merchant {
                 .setEmail(email)
                 .setStatus(MerchantStatus.ACTIVE)
                 .setCreatedAt(Instant.now())
+                .build();
+        return merchant;
+    }
+
+    public static Merchant createWithPassword(String name, String email, String passwordHash) {
+        Merchant merchant = new Merchant.Builder()
+                .setName(name)
+                .setPassword(passwordHash)
+                .setEmail(email)
+                .setStatus(MerchantStatus.ACTIVE)
+                .setCreatedAt(Instant.now())
+                .setRole(MerchantRole.MERCHANT)
                 .build();
         return merchant;
     }
@@ -109,6 +142,14 @@ public class Merchant {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public String getPasswordHash() {
+        return password;
+    }
+
+    public MerchantRole getRole() {
+        return role;
     }
 
 }

@@ -28,7 +28,8 @@ import com.abolore.ledger_pay.journal.repository.JournalLineRepository;
 import com.abolore.ledger_pay.ledger.entity.LedgerAccount;
 import com.abolore.ledger_pay.payment.entity.Payment;
 import com.abolore.ledger_pay.payment.entity.PaymentStatus;
-import com.abolore.ledger_pay.reconciliation.entity.JournalReconcliationResult;
+import com.abolore.ledger_pay.reconciliation.dto.journal.JournalReconcliationResult;
+import com.abolore.ledger_pay.reconciliation.service.journal.JournalReconciliationService;
 
 @ExtendWith(MockitoExtension.class)
 class JournalReconciliationServiceTest {

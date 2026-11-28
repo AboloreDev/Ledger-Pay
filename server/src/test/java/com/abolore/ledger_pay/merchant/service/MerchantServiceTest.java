@@ -15,8 +15,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.abolore.ledger_pay.common.exceptions.DomainException;
 import com.abolore.ledger_pay.merchant_keys.service.MerchantApiKeyService;
-import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationRequest;
-import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationResponse;
+import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationApiKeyRequest;
+import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationApiKeyResponse;
 import com.abolore.ledger_pay.merchants.entity.Merchant;
 import com.abolore.ledger_pay.merchants.repository.MerchantRepository;
 import com.abolore.ledger_pay.merchants.service.MerchantRegistrationService;
@@ -24,50 +24,52 @@ import com.abolore.ledger_pay.merchants.service.MerchantRegistrationService;
 @ExtendWith(MockitoExtension.class)
 class MerchantServiceTest {
 
-    @Mock
-    private MerchantRepository merchantRepository;
+        @Mock
+        private MerchantRepository merchantRepository;
 
-    @Mock
-    private MerchantApiKeyService apiKeyService;
+        @Mock
+        private MerchantApiKeyService apiKeyService;
 
-    @InjectMocks
-    private MerchantRegistrationService merchantRegistrationService;
+        @InjectMocks
+        private MerchantRegistrationService merchantRegistrationService;
 
-    @Test
-    void shouldRegisterMerchant() {
-        when(merchantRepository.existsByEmail("merchant@example.com"))
-                .thenReturn(false);
+        @Test
+        void shouldRegisterMerchant() {
+                when(merchantRepository.existsByEmail("merchant@example.com"))
+                                .thenReturn(false);
 
-        when(merchantRepository.save(any(Merchant.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
+                when(merchantRepository.save(any(Merchant.class)))
+                                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        when(apiKeyService.generateKey(any()))
-                .thenReturn("lp_test_generated_key");
+                when(apiKeyService.generateKey(any()))
+                                .thenReturn("lp_test_generated_key");
 
-        MerchantRegistrationRequest registrationRequest = new MerchantRegistrationRequest("Test Merchant",
-                "merchant@example.com");
+                MerchantRegistrationApiKeyRequest registrationRequest = new MerchantRegistrationApiKeyRequest(
+                                "Test Merchant",
+                                "merchant@example.com");
 
-        MerchantRegistrationResponse result = merchantRegistrationService.register(registrationRequest);
+                MerchantRegistrationApiKeyResponse result = merchantRegistrationService.register(registrationRequest);
 
-        assertThat(result).isNotNull();
-        assertThat(result.apiKey()).isEqualTo("lp_test_generated_key");
+                assertThat(result).isNotNull();
+                assertThat(result.apiKey()).isEqualTo("lp_test_generated_key");
 
-        verify(merchantRepository).save(any(Merchant.class));
-        verify(apiKeyService).generateKey(any());
-    }
+                verify(merchantRepository).save(any(Merchant.class));
+                verify(apiKeyService).generateKey(any());
+        }
 
-    @Test
-    void shouldRejectDuplicateEmail() {
-        when(merchantRepository.existsByEmail("merchant@example.com"))
-                .thenReturn(true);
+        @Test
+        void shouldRejectDuplicateEmail() {
+                when(merchantRepository.existsByEmail("merchant@example.com"))
+                                .thenReturn(true);
 
-        MerchantRegistrationRequest registrationRequest = new MerchantRegistrationRequest("Test Merchant",
-                "merchant@example.com");
+                MerchantRegistrationApiKeyRequest registrationRequest = new MerchantRegistrationApiKeyRequest(
+                                "Test Merchant",
+                                "merchant@example.com");
 
-        assertThatThrownBy(() -> merchantRegistrationService.register(registrationRequest))
-                .isInstanceOf(DomainException.class);
+                assertThatThrownBy(() -> merchantRegistrationService.register(registrationRequest))
+                                .isInstanceOf(DomainException.class);
 
-        verify(merchantRepository, never()).save(any());
-        verify(apiKeyService, never()).generateKey(any());
-    }
+                verify(merchantRepository, never()).save(any());
+                verify(apiKeyService, never()).generateKey(any());
+        }
 }

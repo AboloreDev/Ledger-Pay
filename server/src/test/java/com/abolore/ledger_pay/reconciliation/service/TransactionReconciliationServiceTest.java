@@ -24,16 +24,19 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 
 import com.abolore.ledger_pay.payment.entity.Payment;
-import com.abolore.ledger_pay.reconciliation.entity.JournalReconcliationResult;
-import com.abolore.ledger_pay.reconciliation.entity.PaymentMatchingResult;
-import com.abolore.ledger_pay.reconciliation.entity.PaymentMatchingSummary;
+import com.abolore.ledger_pay.reconciliation.dto.journal.JournalReconcliationResult;
+import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingResult;
+import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingSummary;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRecordType;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRun;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRunStatus;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationTriggerType;
-import com.abolore.ledger_pay.reconciliation.entity.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationRunRepository;
 import com.abolore.ledger_pay.reconciliation.scheduler.ReconciliationRunStarter;
+import com.abolore.ledger_pay.reconciliation.service.journal.JournalReconciliationService;
+import com.abolore.ledger_pay.reconciliation.service.payment.InternalPaymentFetchService;
+import com.abolore.ledger_pay.reconciliation.service.payment.PaymentMatchingService;
 
 @ExtendWith(MockitoExtension.class)
 class TransactionReconciliationServiceTest {

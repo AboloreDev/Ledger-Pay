@@ -10,7 +10,6 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,8 +19,8 @@ import com.abolore.ledger_pay.journal.entity.JournalEntryRequest;
 import com.abolore.ledger_pay.journal.entity.JournalLineRequest;
 import com.abolore.ledger_pay.journal.entity.JournalSides;
 import com.abolore.ledger_pay.journal.service.JournalPostingService;
-import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
 import com.abolore.ledger_pay.merchants.entity.Merchant;
+import com.abolore.ledger_pay.merchants.repository.MerchantRepository;
 import com.abolore.ledger_pay.outbox.OutboxEventFactory;
 import com.abolore.ledger_pay.outbox.entity.OutboxEvent;
 import com.abolore.ledger_pay.outbox.entity.PaymentInitiationPayload;
@@ -42,6 +41,7 @@ public class PaymentService {
         private final PaymentProvider paymentProvider;
         private final OutboxEventRepository outboxEventRepository;
         private final OutboxEventFactory outboxEventFactory;
+        private final MerchantRepository merchantRepository;
 
         public PaymentService(
                         PaymentRepository paymentRepository,
@@ -49,7 +49,7 @@ public class PaymentService {
                         @Value("${ledger.accounts.provider-clearing-id}") UUID providerClearingAccountId,
                         @Value("${ledger.accounts.merchant-payable-id}") UUID merchantPayableAccountId,
                         PaymentProvider paymentProvider, OutboxEventRepository outboxEventRepository,
-                        OutboxEventFactory outboxEventFactory) {
+                        OutboxEventFactory outboxEventFactory, MerchantRepository merchantRepository) {
                 this.paymentRepository = paymentRepository;
                 this.journalPostingService = journalPostingService;
                 this.providerClearingAccountId = providerClearingAccountId;
@@ -57,20 +57,21 @@ public class PaymentService {
                 this.paymentProvider = paymentProvider;
                 this.outboxEventRepository = outboxEventRepository;
                 this.outboxEventFactory = outboxEventFactory;
+                this.merchantRepository = merchantRepository;
         }
 
         @Transactional
         public PaymentCreationResult createPayment(UUID merchantId, String reference, BigDecimal amount,
-                        String currency,
-                        String customerEmail) {
+                        String currency, String customerEmail) {
 
                 if (paymentRepository.existsByReference(reference)) {
                         throw DomainException.of(ErrorCode.DUPLICATE_PAYMENT,
                                         "Payment reference already exists");
                 }
 
-                Merchant merchant = paymentRepository.findMerchantById(merchantId)
-                                .orElseThrow(() -> DomainException.of(ErrorCode.MERCHANT_NOT_FOUND, customerEmail));
+                Merchant merchant = merchantRepository.findById(merchantId)
+                                .orElseThrow(() -> DomainException.of(ErrorCode.MERCHANT_NOT_FOUND,
+                                                "Merchant not found"));
 
                 Instant now = Instant.now();
                 Instant expiresAt = now.plus(Duration.ofMinutes(15));

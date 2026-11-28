@@ -7,7 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
-import com.abolore.ledger_pay.reconciliation.entity.PaystackProperties;
+import com.abolore.ledger_pay.reconciliation.dto.provider.PaystackProperties;
 
 @Configuration
 @EnableConfigurationProperties(PaystackProperties.class)

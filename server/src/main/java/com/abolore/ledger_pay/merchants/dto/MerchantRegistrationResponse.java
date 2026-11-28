@@ -8,6 +8,5 @@ public record MerchantRegistrationResponse(
         String name,
         String email,
         String status,
-        String apiKey,
         Instant createdAt) {
 }

@@ -7,6 +7,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
@@ -22,7 +24,9 @@ public class JWTService {
         private final String issuer;
         private final long expirationSeconds;
 
-        public JWTService(JwtEncoder jwtEncoder, Clock clock,
+        public JWTService(
+                        JwtEncoder jwtEncoder,
+                        Clock clock,
                         @Value("${app.jwt.issuer}") String issuer,
                         @Value("${app.jwt.expiration-seconds}") long expirationSeconds) {
 
@@ -33,8 +37,9 @@ public class JWTService {
         }
 
         public LoginResponse generateToken(Authentication authentication) {
-                Instant issueAt = clock.instant();
-                Instant expiresAt = issueAt.plusSeconds(expirationSeconds);
+
+                Instant issuedAt = clock.instant();
+                Instant expiresAt = issuedAt.plusSeconds(expirationSeconds);
 
                 List<String> roles = authentication.getAuthorities()
                                 .stream()
@@ -43,15 +48,20 @@ public class JWTService {
                                 .toList();
 
                 JwtClaimsSet claims = JwtClaimsSet.builder()
-                                .issuer(issuer).subject(authentication.getName())
-                                .issuedAt(issueAt)
+                                .issuer(issuer)
+                                .subject(authentication.getName())
+                                .issuedAt(issuedAt)
                                 .expiresAt(expiresAt)
-                                .claim("roles", roles).build();
+                                .claim("roles", roles)
+                                .build();
+
+                JwsHeader header = JwsHeader.with(MacAlgorithm.HS256)
+                                .build();
 
                 String token = jwtEncoder.encode(
-                                JwtEncoderParameters.from(claims)).getTokenValue();
+                                JwtEncoderParameters.from(header, claims))
+                                .getTokenValue();
 
                 return LoginResponse.bearer(token, expirationSeconds);
         }
-
 }

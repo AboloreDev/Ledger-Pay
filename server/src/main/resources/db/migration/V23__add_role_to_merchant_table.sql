@@ -1,0 +1,2 @@
+ALTER TABLE merchants 
+    ADD COLUMN role VARCHAR(20)

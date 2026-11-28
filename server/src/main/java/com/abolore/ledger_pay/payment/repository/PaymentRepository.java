@@ -27,6 +27,8 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
 
     boolean existsByReference(String reference);
 
+    Page<Payment> findAllBy(Pageable pageable);
+
     // This works for the internal reconciliation with the payment provider
     List<Payment> findByCreatedAtGreaterThanEqualAndCreatedAtLessThan(Instant periodStart, Instant periodEnd);
 
@@ -66,11 +68,7 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
             @Param("merchantId") UUID merchantId);
 
     // Retrieving merchant
-    @Query("""
-            SELECT p FROM Payment p
-            WHERE p.merchant.id = :merchantId
-            """)
-    Optional<Merchant> findMerchantById(@Param("merchantId") UUID merchantId);
+    Optional<Merchant> findMerchantById(UUID merchantId);
 
     @Query("""
             SELECT p FROM Payment p
@@ -82,5 +80,9 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
 
     Page<Payment> findAllByMerchant_Id(UUID merchantId, Pageable pageable);
 
-    Page<Payment> findAllByMerchant_Id(Pageable pageable);
+    // MERCHANT RECONCILIATION
+    List<Payment> findByMerchant_IdAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(UUID merchantId,
+            Instant periodStart, Instant periodEnd);
+
+    List<Payment> findAllByMerchant_IdAndIdIn(UUID merchantId, Collection<UUID> paymentIds);
 }

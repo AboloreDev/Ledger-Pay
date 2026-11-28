@@ -24,6 +24,7 @@ import com.abolore.ledger_pay.journal.entity.JournalEntryRequest;
 import com.abolore.ledger_pay.journal.entity.JournalLineRequest;
 import com.abolore.ledger_pay.journal.entity.JournalSides;
 import com.abolore.ledger_pay.journal.service.JournalPostingService;
+import com.abolore.ledger_pay.merchants.repository.MerchantRepository;
 import com.abolore.ledger_pay.outbox.OutboxEventFactory;
 import com.abolore.ledger_pay.outbox.entity.OutboxEvent;
 import com.abolore.ledger_pay.outbox.entity.PaymentInitiationPayload;
@@ -39,6 +40,9 @@ class PaymentServiceTest {
 
         @Mock
         private PaymentRepository paymentRepository;
+
+        @Mock
+        private MerchantRepository merchantRepository;
 
         @Mock
         private JournalPostingService journalPostingService;
@@ -78,7 +82,7 @@ class PaymentServiceTest {
                                 merchantPayableAccountId,
                                 paymentProvider,
                                 outboxEventRepository,
-                                outboxEventFactory);
+                                outboxEventFactory, merchantRepository);
         }
 
         @Test

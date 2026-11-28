@@ -11,12 +11,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.abolore.ledger_pay.auth.dto.LoginResponse;
+import com.abolore.ledger_pay.merchants.dto.MerchantLoginRequest;
 import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
 import com.abolore.ledger_pay.merchants.dto.MerchantProfileResponse;
+import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationApiKeyRequest;
+import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationApiKeyResponse;
 import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationRequest;
 import com.abolore.ledger_pay.merchants.dto.MerchantRegistrationResponse;
-import com.abolore.ledger_pay.merchants.entity.Merchant;
 import com.abolore.ledger_pay.merchants.mapper.MerchantProfileMapper;
+import com.abolore.ledger_pay.merchants.service.MerchantLoginService;
 import com.abolore.ledger_pay.merchants.service.MerchantRegistrationService;
 
 import jakarta.validation.Valid;
@@ -26,21 +30,48 @@ import jakarta.validation.Valid;
 public class MerchantRegistrationController {
 
     private final MerchantRegistrationService registrationService;
+    private final MerchantLoginService merchantLoginService;
     private final MerchantProfileMapper merchantProfileMapper;
 
     public MerchantRegistrationController(
-            MerchantRegistrationService registrationService, MerchantProfileMapper merchantProfileMapper) {
+            MerchantRegistrationService registrationService, MerchantProfileMapper merchantProfileMapper,
+            MerchantLoginService merchantLoginService) {
         this.registrationService = registrationService;
         this.merchantProfileMapper = merchantProfileMapper;
+        this.merchantLoginService = merchantLoginService;
     }
 
-    @PostMapping("/register")
+    @PostMapping("/register-api-key")
+    public ResponseEntity<MerchantRegistrationApiKeyResponse> register(
+            @Valid @RequestBody MerchantRegistrationApiKeyRequest request) {
+
+        MerchantRegistrationApiKeyResponse response = registrationService.register(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(response);
+    }
+
+    @PostMapping("/register-merchant")
     public ResponseEntity<MerchantRegistrationResponse> register(
             @Valid @RequestBody MerchantRegistrationRequest request) {
 
-        MerchantRegistrationResponse response = registrationService.register(request);
+        MerchantRegistrationResponse response = registrationService.registerWithPassword(request);
+
+        System.out.println(response);
 
         return ResponseEntity.status(HttpStatus.CREATED)
+                .body(response);
+    }
+
+    @PostMapping("/login-merchant")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody MerchantLoginRequest request) {
+
+        LoginResponse response = merchantLoginService.login(request);
+
+        System.out.println(response);
+
+        return ResponseEntity.status(HttpStatus.OK)
                 .body(response);
     }
 

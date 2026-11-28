@@ -6,6 +6,9 @@ import java.util.UUID;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.springframework.boot.autoconfigure.info.ProjectInfoProperties.Build;
+
+import com.abolore.ledger_pay.merchants.entity.Merchant;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -51,22 +54,121 @@ public class ReconciliationResult {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "merchant_id")
+    private Merchant merchant;
+
     protected ReconciliationResult() {
+    }
+
+    public static class Builder {
+        private ReconciliationRun reconciliationRun;
+        private ReconciliationRecordType recordType;
+        private String reference;
+        private UUID internalPaymentId;
+        private boolean matched;
+        private List<String> discrepancies;
+        private Merchant merchant;
+
+        public Builder withReconciliationRun(ReconciliationRun reconciliationRun) {
+            this.reconciliationRun = reconciliationRun;
+            return this;
+        }
+
+        public Builder withRecordType(ReconciliationRecordType recordType) {
+            this.recordType = recordType;
+            return this;
+        }
+
+        public Builder withReference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        public Builder withInternalPaymentId(UUID internalPaymentId) {
+            this.internalPaymentId = internalPaymentId;
+            return this;
+        }
+
+        public Builder withMatched(boolean matched) {
+            this.matched = matched;
+            return this;
+        }
+
+        public Builder withDiscrepancies(List<String> discrepancies) {
+            this.discrepancies = discrepancies;
+            return this;
+        }
+
+        public Builder withMerchant(Merchant merchant) {
+            this.merchant = merchant;
+            return this;
+        }
+
+        public ReconciliationResult build() {
+            return new ReconciliationResult(this);
+        }
+    }
+
+    protected ReconciliationResult(Builder builder) {
+        this.reconciliationRun = builder.reconciliationRun;
+        this.recordType = builder.recordType;
+        this.reference = builder.reference;
+        this.internalPaymentId = builder.internalPaymentId;
+        this.matched = builder.matched;
+        this.discrepancies = builder.discrepancies;
+        this.merchant = builder.merchant;
+        this.createdAt = Instant.now();
     }
 
     public static ReconciliationResult create(ReconciliationRun reconciliationRun, ReconciliationRecordType recordType,
             String reference, UUID internalPaymentId, boolean matched, List<String> discrepancies) {
 
-        ReconciliationResult result = new ReconciliationResult();
-
-        result.reconciliationRun = reconciliationRun;
-        result.recordType = recordType;
-        result.reference = reference;
-        result.internalPaymentId = internalPaymentId;
-        result.matched = matched;
-        result.discrepancies = discrepancies;
-        result.createdAt = Instant.now();
-
-        return result;
+        return new ReconciliationResult.Builder()
+                .withReconciliationRun(reconciliationRun)
+                .withRecordType(recordType)
+                .withReference(reference)
+                .withInternalPaymentId(internalPaymentId)
+                .withMatched(matched)
+                .withDiscrepancies(discrepancies)
+                .withMerchant(reconciliationRun.getMerchant())
+                .build();
     }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public ReconciliationRun getReconciliationRun() {
+        return reconciliationRun;
+    }
+
+    public ReconciliationRecordType getRecordType() {
+        return recordType;
+    }
+
+    public String getReference() {
+        return reference;
+    }
+
+    public UUID getInternalPaymentId() {
+        return internalPaymentId;
+    }
+
+    public boolean isMatched() {
+        return matched;
+    }
+
+    public List<String> getDiscrepancies() {
+        return discrepancies;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Merchant getMerchant() {
+        return merchant;
+    }
+
 }
