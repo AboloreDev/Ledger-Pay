@@ -94,8 +94,8 @@ public class MerchantReconciliationService {
 
                         int invalid = checked - valid;
 
-                        TransactionReconciliationResult result = new TransactionReconciliationResult(
-                                        matchingSummary, checked, valid, invalid, journalResults);
+                        TransactionReconciliationResult result = new TransactionReconciliationResult(matchingSummary,
+                                        checked, valid, invalid, journalResults);
 
                         persistenceService.persistResultToDB(run, result);
 
