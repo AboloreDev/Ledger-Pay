@@ -15,6 +15,7 @@ bin/
 .env
 .env.local
 *.env
+.env.*
 
 *.db
 *.sqlite

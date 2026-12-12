@@ -44,6 +44,23 @@ services:
       CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
       KAFKA_LOG_DIRS: /var/lib/kafka/data
 
+  ledger-pay:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ledger-pay:1.0
+    container_name: ledger-pay-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.docker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+
     volumes:
       - kafka_data:/var/lib/kafka/data
 
