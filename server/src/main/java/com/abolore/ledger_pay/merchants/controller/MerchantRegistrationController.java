@@ -57,8 +57,6 @@ public class MerchantRegistrationController {
 
         MerchantRegistrationResponse response = registrationService.registerWithPassword(request);
 
-        System.out.println(response);
-
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
@@ -68,8 +66,6 @@ public class MerchantRegistrationController {
             @Valid @RequestBody MerchantLoginRequest request) {
 
         LoginResponse response = merchantLoginService.login(request);
-
-        System.out.println(response);
 
         return ResponseEntity.status(HttpStatus.OK)
                 .body(response);

@@ -15,6 +15,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
 import com.abolore.ledger_pay.auth.dto.LoginResponse;
+import com.abolore.ledger_pay.merchants.entity.Merchant;
 
 @Service
 public class JWTService {
@@ -62,6 +63,14 @@ public class JWTService {
                                 JwtEncoderParameters.from(header, claims))
                                 .getTokenValue();
 
-                return LoginResponse.bearer(token, expirationSeconds);
+                Merchant merchant = (Merchant) authentication.getPrincipal();
+
+                LoginResponse.UserDto userDto = new LoginResponse.UserDto(
+                                merchant.getId().toString(),
+                                merchant.getName(),
+                                merchant.getEmail(),
+                                merchant.getStatus().name());
+
+                return LoginResponse.bearer(token, expirationSeconds, userDto);
         }
 }
