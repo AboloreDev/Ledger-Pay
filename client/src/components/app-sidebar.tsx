@@ -82,7 +82,7 @@ export const merchantData = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const {user} = useAuth();
 
-  const navMain = user.role == "MERCHANT" ? merchantData : adminData
+  const navMain = user?.role == "MERCHANT" ? merchantData : adminData
 
   return (
     <Sidebar collapsible="offcanvas" {...props} className=" bg-slate-950 text-white">
@@ -110,7 +110,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={navMain.navMain} />
       </SidebarContent>
       <SidebarFooter className=" bg-slate-950">
-        <NavUser user={user} />
+       {user && <NavUser user={user} />}
       </SidebarFooter>
     </Sidebar>
   )

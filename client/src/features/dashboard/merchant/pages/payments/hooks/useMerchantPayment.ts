@@ -11,6 +11,7 @@ export function useMerchantPayments() {
   const query = useGetPaymentsQuery({
     page,
     size: 10,
+    // @ts-nocheck
     status: status === "ALL" ? undefined : status,
     reference: search.trim() || undefined,
   });
@@ -28,7 +29,7 @@ export function useMerchantPayments() {
   return {
     page,
     setPage,
-    status,
+    paymentStatus: status,
     search,
     handleSearch,
     handleStatusChange,

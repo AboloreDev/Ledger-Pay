@@ -23,7 +23,7 @@ export function CreatePaymentDialog({customerEmail, onPaymentCreated}: Props) {
     !createdPayment.checkoutUrl &&
     createdPayment.status === "PENDING";
 
-  const {data: updatedPayment, isError: paymentFetchError, isFetching} = useGetPaymentByReferenceQuery(createdPayment?.reference, {
+  const {data: updatedPayment, isError: paymentFetchError, isFetching} = useGetPaymentByReferenceQuery(createdPayment?.reference ?? "", {
     skip: !shouldPoll,
     pollingInterval: shouldPoll ? 2000 : 0,
   });

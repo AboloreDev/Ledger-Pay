@@ -21,8 +21,7 @@ const MerchantPayments = () => {
   } = useMerchantPayments();
 
   const {user} = useAuth();
-  const [selectedPaymentId, setSelectedPaymentId] = useState<string | null>(
-  null
+  const [selectedPaymentId, setSelectedPaymentId] = useState<string | null>(null
 );
   return (
     <main className="space-y-6 p-2">
@@ -30,7 +29,7 @@ const MerchantPayments = () => {
 
       <div className="flex justify-end">
         <CreatePaymentDialog
-          customerEmail={user.email}
+        customerEmail={user?.email ?? ""}
           onPaymentCreated={refetch}
         />
       </div>
