@@ -28,6 +28,7 @@ import com.abolore.ledger_pay.merchant_keys.security.MerchantApiKeyAuthenticatio
 import com.abolore.ledger_pay.merchant_keys.security.MerchantApiKeyAuthenticationToken;
 import com.abolore.ledger_pay.merchant_keys.service.MerchantApiKeyService;
 import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
+import com.abolore.ledger_pay.merchants.entity.MerchantRole;
 import com.abolore.ledger_pay.merchants.entity.MerchantStatus;
 
 import jakarta.servlet.FilterChain;
@@ -65,6 +66,7 @@ class MerchantAuthenticationFilterTest {
                                 "merchant@example.com",
                                 "Test Merchant",
                                 MerchantStatus.ACTIVE,
+                                MerchantRole.MERCHANT,
                                 Instant.now());
 
                 MerchantApiKeyAuthenticationToken authenticatedToken = new MerchantApiKeyAuthenticationToken(principal);
