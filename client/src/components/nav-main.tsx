@@ -34,7 +34,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                 }
                 tooltip={item.title}
                 render={<Link to={item.url ?? "#"} />}
-                className="h-15 rounded-xl px-2 transition-colors duration-200 hover:bg-primary hover:text-primary-foreground data-active:bg-primary data-active:text-primary-foreground"
+                className="h-15 rounded-xl px-2 transition-colors duration-200 hover:bg-white hover:text-black data-active:bg-primary data-active:text-primary-foreground font-bold"
               >
                 {item.icon && <span className="shrink-0">{item.icon}</span>}
                 <span>{item.title}</span>

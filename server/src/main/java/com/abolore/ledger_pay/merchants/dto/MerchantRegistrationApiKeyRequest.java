@@ -5,6 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record MerchantRegistrationApiKeyRequest(@NotBlank @Size(max = 150) String name,
-        @NotBlank @Email @Size(max = 255) String email) {
+                @NotBlank @Email @Size(max = 255) String email) {
 
 }

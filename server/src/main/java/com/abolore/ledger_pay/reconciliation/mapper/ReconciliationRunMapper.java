@@ -33,7 +33,8 @@ public class ReconciliationRunMapper {
 
     public MerchantReconciliationRunResponse toMerchantResponse(ReconciliationRun run) {
         return new MerchantReconciliationRunResponse(
-                run.getMerchant(),
+                run.getMerchant().getId(),
+                run.getMerchant().getName(),
                 run.getId(),
                 run.getProvider(),
                 run.getPeriodStart(),

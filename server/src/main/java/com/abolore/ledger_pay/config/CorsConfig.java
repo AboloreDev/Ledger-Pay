@@ -3,10 +3,12 @@ package com.abolore.ledger_pay.config;
 import java.util.List;
 
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+@Configuration
 public class CorsConfig {
 
         @Bean
@@ -15,7 +17,7 @@ public class CorsConfig {
                 CorsConfiguration configuration = new CorsConfiguration();
 
                 configuration.setAllowedOriginPatterns(
-                                List.of("https://ledger-pay.lol", "https://ledger-pay.lol", "*"));
+                                List.of("https://ledger-pay.lol", "https://ledger-pay.lol", "http://localhost:5173"));
 
                 configuration.setAllowedMethods(
                                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));

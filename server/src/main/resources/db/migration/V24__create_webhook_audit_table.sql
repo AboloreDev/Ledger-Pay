@@ -1,4 +1,4 @@
-CREATE TABLE webhook_event_audit (
+CREATE TABLE IF NOT EXISTS webhook_event_audit (
     id UUID PRIMARY KEY,
 
     provider VARCHAR(30) NOT NULL,
@@ -25,8 +25,8 @@ CREATE TABLE webhook_event_audit (
         UNIQUE (provider, deduplication_key)
 );
 
-CREATE INDEX idx_webhook_audit_status
+CREATE INDEX IF NOT EXISTS idx_webhook_audit_status
     ON webhook_event_audit(processing_status);
 
-CREATE INDEX idx_webhook_audit_reference
+CREATE INDEX IF NOT EXISTS idx_webhook_audit_reference
     ON webhook_event_audit(transaction_reference);

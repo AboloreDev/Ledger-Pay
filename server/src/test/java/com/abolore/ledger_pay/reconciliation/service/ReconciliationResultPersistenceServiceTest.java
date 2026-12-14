@@ -85,7 +85,7 @@ public class ReconciliationResultPersistenceServiceTest {
                                 1,
                                 0,
                                 1,
-                                List.of(journalResult));
+                                List.of(journalResult), true, "");
 
                 persistenceService.persistResultToDB(run, result);
 
@@ -173,7 +173,7 @@ public class ReconciliationResultPersistenceServiceTest {
                                 List.of());
 
                 TransactionReconciliationResult result = new TransactionReconciliationResult(
-                                summary, 1, 1, 0, List.of(journalResult));
+                                summary, 1, 1, 0, List.of(journalResult), true, "");
 
                 persistenceService.persistResultToDB(run, result);
 

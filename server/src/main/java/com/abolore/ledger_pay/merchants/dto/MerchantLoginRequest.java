@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record MerchantLoginRequest(
 
-                @NotBlank @Email @Size(max = 255) String email,
-                @NotBlank @Size(min = 8, max = 72) String password) {
+        @NotBlank @Email @Size(max = 255) String email,
+        @NotBlank @Size(min = 8, max = 72) String password) {
 
 }

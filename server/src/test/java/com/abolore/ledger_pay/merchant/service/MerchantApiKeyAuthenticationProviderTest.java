@@ -20,6 +20,7 @@ import com.abolore.ledger_pay.merchant_keys.security.MerchantApiKeyAuthenticatio
 import com.abolore.ledger_pay.merchant_keys.security.MerchantApiKeyAuthenticationToken;
 import com.abolore.ledger_pay.merchant_keys.service.MerchantApiKeyService;
 import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
+import com.abolore.ledger_pay.merchants.entity.MerchantRole;
 import com.abolore.ledger_pay.merchants.entity.MerchantStatus;
 
 @ExtendWith(MockitoExtension.class)
@@ -44,6 +45,7 @@ class MerchantApiKeyAuthenticationProviderTest {
                 "merchant@example.com",
                 "Test Merchant",
                 MerchantStatus.ACTIVE,
+                MerchantRole.MERCHANT,
                 Instant.now());
 
         when(apiKeyService.authenticate("lp_test_valid"))

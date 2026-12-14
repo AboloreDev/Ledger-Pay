@@ -1,5 +1,9 @@
 package com.abolore.ledger_pay.auth.dto;
 
+import java.util.UUID;
+
+import com.abolore.ledger_pay.merchants.entity.MerchantRole;
+
 public record LoginResponse(
         String accessToken,
         String tokenType,
@@ -10,9 +14,10 @@ public record LoginResponse(
     }
 
     public record UserDto(
-            String id,
+            UUID id,
             String name,
             String email,
-            String status) {
+            String status,
+            MerchantRole role) {
     }
 }

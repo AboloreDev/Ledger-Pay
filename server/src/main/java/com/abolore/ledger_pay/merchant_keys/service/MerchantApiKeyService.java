@@ -99,7 +99,7 @@ public class MerchantApiKeyService {
         }
 
         return new MerchantPrincipal(
-                merchant.getId(), merchant.getEmail(), merchant.getName(), merchant.getStatus(),
+                merchant.getId(), merchant.getEmail(), merchant.getName(), merchant.getStatus(), merchant.getRole(),
                 merchant.getCreatedAt());
     }
 }

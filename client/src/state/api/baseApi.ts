@@ -5,6 +5,8 @@ import {
   type FetchArgs,
   type FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
+import { notifyAuthChange } from "../../hooks/is_authenticated";
+
 
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_BASE_URL,
@@ -20,6 +22,7 @@ const baseQuery = fetchBaseQuery({
 function clearAuthAndRedirect() {
   localStorage.removeItem("accessToken");
   localStorage.removeItem("user");
+  notifyAuthChange()
   if (window.location.pathname !== "/login") {
     window.location.href = "/login";
   }
@@ -42,6 +45,6 @@ const baseQueryWithAuth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithAuth,
-  tagTypes: ["User", "Auth"],
+  tagTypes: ["User", "Auth", "Payments", "Reconciliation", "Ledgers","Journal"],
   endpoints: () => ({}),
 });

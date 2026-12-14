@@ -3,12 +3,12 @@ package com.abolore.ledger_pay.reconciliation.dto.reconciliation;
 import java.time.Instant;
 import java.util.UUID;
 
-import com.abolore.ledger_pay.merchants.entity.Merchant;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRunStatus;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationTriggerType;
 
 public record MerchantReconciliationRunResponse(
-        Merchant merchant,
+        UUID merchantId,
+        String merchantName,
         UUID id,
         String provider,
         Instant periodStart,

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.abolore.ledger_pay.common.exceptions.DomainException;
 import com.abolore.ledger_pay.common.exceptions.ErrorCode;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationPageResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationRunResponse;
 import com.abolore.ledger_pay.reconciliation.mapper.ReconciliationRunMapper;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationRunRepository;
@@ -24,9 +25,14 @@ public class MerchantReconciliationHistoryService {
         this.reconciliationRunMapper = reconciliationRunMapper;
     }
 
-    public Page<MerchantReconciliationRunResponse> getMerchantRunHistory(UUID merchantId, Pageable pageable) {
-        return reconciliationRunRepository.findAllByMerchant_IdOrderByCreatedAtDesc(merchantId, pageable)
+    public MerchantReconciliationPageResponse<MerchantReconciliationRunResponse> getMerchantRunHistory(UUID merchantId,
+            Pageable pageable) {
+        Page<MerchantReconciliationRunResponse> result = reconciliationRunRepository
+                .findAllByMerchant_IdOrderByCreatedAtDesc(merchantId, pageable)
                 .map(reconciliationRunMapper::toMerchantResponse);
+
+        return MerchantReconciliationPageResponse.from(result);
+
     }
 
     public MerchantReconciliationRunResponse getSingleReconciliationDetails(UUID runId, UUID merchantId) {

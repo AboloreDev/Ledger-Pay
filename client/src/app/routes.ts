@@ -12,6 +12,6 @@ export const MERCHANT_ROUTES = {
   overview: "/merchant",
   payments: "/merchant/payments",
   reconciliation: "/merchant/reconciliation",
-  journal: "/merchant/jornal",
+  journal: "/merchant/ledger",
   profile: "/merchant/profile"
 };

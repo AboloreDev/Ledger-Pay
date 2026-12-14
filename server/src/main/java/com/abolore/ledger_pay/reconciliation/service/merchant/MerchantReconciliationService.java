@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import com.abolore.ledger_pay.common.exceptions.DomainException;
 import com.abolore.ledger_pay.common.exceptions.ErrorCode;
 import com.abolore.ledger_pay.payment.entity.Payment;
+import com.abolore.ledger_pay.payment.entity.PaymentStatus;
 import com.abolore.ledger_pay.reconciliation.dto.journal.JournalReconcliationResult;
 import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingResult;
 import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingSummary;
@@ -81,8 +82,12 @@ public class MerchantReconciliationService {
                         List<Payment> payments = internalPaymentFetchService.fetchPaymentsByIdsForMerchant(
                                         merchantId, paymentIds);
 
+                        List<Payment> successfulPayments = payments.stream()
+                                        .filter(payment -> payment.getStatus() == PaymentStatus.SUCCEEDED)
+                                        .toList();
+
                         Map<UUID, JournalReconcliationResult> journalMap = journalReconciliationService
-                                        .reconcileResults(payments);
+                                        .reconcileResults(successfulPayments);
 
                         List<JournalReconcliationResult> journalResults = new ArrayList<>(journalMap.values());
 
@@ -94,8 +99,18 @@ public class MerchantReconciliationService {
 
                         int invalid = checked - valid;
 
+                        boolean validationPerformed = !successfulPayments.isEmpty();
+
+                        String validationMessage = validationPerformed
+                                        ? null
+                                        : "No successfully completed payments were identified "
+                                                        + "for this reconciliation period. Journal validation "
+                                                        + "was not required. Please verify pending or failed "
+                                                        + "transactions with your payment provider.";
+
                         TransactionReconciliationResult result = new TransactionReconciliationResult(matchingSummary,
-                                        checked, valid, invalid, journalResults);
+                                        checked, valid, invalid, journalResults, validationPerformed,
+                                        validationMessage);
 
                         persistenceService.persistResultToDB(run, result);
 

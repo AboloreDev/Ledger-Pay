@@ -1,13 +1,12 @@
 import * as React from "react"
 
 import { NavMain } from "./nav-main"
+import {motion} from "framer-motion"
 import { NavUser } from "./nav-user"
 import {
   SquaresFourIcon,
   StorefrontIcon,
   CreditCardIcon,
-  CommandIcon,
-  UsersIcon,
   RepeatIcon,
   ChartPolarIcon,
   BookOpenIcon,
@@ -20,14 +19,10 @@ import {
   ADMIN_ROUTES,
   MERCHANT_ROUTES,
 } from "../app/routes";
+import { useAuth } from "../hooks/is_authenticated";
 
 export const adminData = {
-  user: {
-    name: "Platform Admin",
-    email: "admin@ledger-pay.lol",
-    avatar: "/avatars/admin.jpg",
-  },
-
+ 
   navMain: [
     {
       title: "Overview",
@@ -58,12 +53,6 @@ export const adminData = {
 };
 
 export const merchantData = {
-  user: {
-    name: "Merchant",
-    email: "merchant@example.com",
-    avatar: "/avatars/merchant.jpg",
-  },
-
   navMain: [
     {
       title: "Overview",
@@ -85,37 +74,43 @@ export const merchantData = {
       url: MERCHANT_ROUTES.reconciliation,
       icon: <RepeatIcon />,
     },
-    {
-      title: "Profile",
-      url: MERCHANT_ROUTES.profile,
-      icon: <UsersIcon />,
-    }
   ],
 
 
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const {user} = useAuth();
+
+  const navMain = user.role == "MERCHANT" ? merchantData : adminData
+
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
+    <Sidebar collapsible="offcanvas" {...props} className=" bg-slate-950 text-white">
+      <SidebarHeader className=" bg-slate-950 text-white">
         <SidebarMenu>
-          <SidebarMenuItem className="mb-10">
+          <SidebarMenuItem className="mb-8">
             <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
+              className="data-[slot=sidebar-menu-button]:p-1.5! hover:bg-none!"
               render={<a href="#" />}
             >
-              <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">Ledger Pay Inc.</span>
+             <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="text-2xl font-bold tracking-tight">
+              Ledger<span className="text-blue-400">Pay</span>
+            </h1>
+          </motion.div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
-        <NavMain items={adminData.navMain} />
+      <SidebarContent className=" bg-slate-950 text-white">
+        <NavMain items={navMain.navMain} />
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={adminData.user} />
+      <SidebarFooter className=" bg-slate-950">
+        <NavUser user={user} />
       </SidebarFooter>
     </Sidebar>
   )

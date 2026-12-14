@@ -65,8 +65,7 @@ public class MerchantReconciliationRunStarter {
                                                 "Merchant not found: " + merchantId));
 
                 ReconciliationRun run = ReconciliationRun.create(provider, periodStart, periodEnd, triggerType,
-                                initiatedBy,
-                                merchant);
+                                initiatedBy, merchant);
 
                 run.start();
 

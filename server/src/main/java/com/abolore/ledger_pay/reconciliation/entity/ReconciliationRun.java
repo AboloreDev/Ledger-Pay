@@ -3,6 +3,8 @@ package com.abolore.ledger_pay.reconciliation.entity;
 import java.time.Instant;
 import java.util.UUID;
 
+import com.abolore.ledger_pay.common.exceptions.DomainException;
+import com.abolore.ledger_pay.common.exceptions.ErrorCode;
 import com.abolore.ledger_pay.merchants.entity.Merchant;
 
 import jakarta.persistence.Column;
@@ -233,7 +235,7 @@ public class ReconciliationRun {
 
         if (periodStart == null || periodEnd == null ||
                 !periodStart.isBefore(periodEnd)) {
-            throw new IllegalArgumentException(
+            throw DomainException.of(ErrorCode.INVALID_PAGE_RANGE,
                     "Invalid reconciliation period");
         }
 
@@ -257,13 +259,12 @@ public class ReconciliationRun {
         return run;
     }
 
-    public static ReconciliationRun create(String provider, Instant periodStart,
-            Instant periodEnd, ReconciliationTriggerType reconciliationTriggerType, String initiatedBy,
-            Merchant merchant) {
+    public static ReconciliationRun create(String provider, Instant periodStart, Instant periodEnd,
+            ReconciliationTriggerType reconciliationTriggerType, String initiatedBy, Merchant merchant) {
 
         if (periodStart == null || periodEnd == null ||
                 !periodStart.isBefore(periodEnd)) {
-            throw new IllegalArgumentException(
+            throw DomainException.of(ErrorCode.INVALID_PAGE_RANGE,
                     "Invalid reconciliation period");
         }
 

@@ -9,6 +9,7 @@ public enum ErrorCode {
     INVALID_PAYMENT(HttpStatus.BAD_REQUEST, "Invalid Payment Request"),
     DUPLICATE_PAYMENT(HttpStatus.CONFLICT, "Duplicate Payment Reference"),
     PROVIDER_DATA_INCONSISTENCY(HttpStatus.BAD_GATEWAY, "Bad Gateway"),
+    PAYMENT_BAD_REQUEST(HttpStatus.BAD_REQUEST, "Bad Request for payment"),
 
     // Ledger Errors
     DUPLICATE_LEDGER_POSTING(HttpStatus.CONFLICT, "Duplicate Ledger Posting"),
@@ -55,7 +56,11 @@ public enum ErrorCode {
 
     // RECONCILIATION
     INVALID_RECONCILIATION_PERIOD(HttpStatus.BAD_REQUEST, "Invalid Reconciliation time frame"),
-    RUN_AND_MERCHANT_NOT_FOUND(HttpStatus.NOT_FOUND, "Run not found for this merchant data");
+    RUN_AND_MERCHANT_NOT_FOUND(HttpStatus.NOT_FOUND, "Run not found for this merchant data"),
+
+    // Extras
+    INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "Invalid Date Range"),
+    INVALID_PAGE_RANGE(HttpStatus.BAD_REQUEST, "Invalid Page Range");
 
     private final HttpStatus status;
     private final String title;

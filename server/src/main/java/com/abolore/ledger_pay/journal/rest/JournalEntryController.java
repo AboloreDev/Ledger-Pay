@@ -52,23 +52,13 @@ public class JournalEntryController {
     }
 
     // Merchant Scoped
-    @GetMapping("/{id}/merchant")
+    @GetMapping("/{journalId}/merchant")
     public ResponseEntity<JournalEntryResponse> getJournalById(@PathVariable UUID journalId,
             Authentication authentication) {
 
         MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
 
         return ResponseEntity.ok(journalService.getByIdForMerchant(journalId, principal.merchantId()));
-
-    }
-
-    @GetMapping("/{reference}/merchant")
-    public ResponseEntity<JournalEntryResponse> getJournalByReference(@PathVariable String reference,
-            Authentication authentication) {
-
-        MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
-
-        return ResponseEntity.ok(journalService.getByReferenceForJournal(reference, principal.merchantId()));
 
     }
 

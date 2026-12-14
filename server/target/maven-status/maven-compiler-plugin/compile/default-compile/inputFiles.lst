@@ -1,5 +1,4 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/AdminAccountInitializer.java
-/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/CentralController.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/GlobalExceptionsHandler.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/LedgerAccountInitializer.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/LedgerPayApplication.java
@@ -18,6 +17,7 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/common/exceptions/ErrorCode.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/AuthConverter.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/AuthenticationConfig.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/CorsConfig.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/JWTConfig.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/KafkaTopicConfig.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/config/MerchantAwareJwtAuthenticationConverter.java
@@ -75,11 +75,23 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/outbox/service/OutboxEventClaimService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/outbox/service/OutboxEventProcessingService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/outbox/service/OutboxScheduler.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dashboard/DashboardDateRange.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dashboard/DashboardDateRangeFactory.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dashboard/DashboardPeriod.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dashboard/PaymentTrendProjection.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dashboard/PaymentTrendResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/CreatePaymentRequest.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/HistoryPageResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/PaymentCreationResult.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/PaymentDashboardSummaryResponse.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/PaymentHistoryResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/PaymentResponse.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/PaymentVolumeResponse.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/dto/RecentPaymentResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/entity/Payment.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/entity/PaymentDashboardProjection.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/entity/PaymentStatus.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/entity/PaymentVolumeProjection.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/provider/PaymentInitiationRequest.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/provider/PaymentInitiationResult.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/provider/PaymentProvider.java
@@ -90,8 +102,11 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/provider/service/PaystackWebhookProcessingService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/provider/service/ProviderInitiationResultService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/repository/PaymentRepository.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/rest/MerchantDashboardController.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/rest/MerchantPaymentController.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/rest/PaymentController.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/service/MerchantPaymentDashboardService.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/service/MerchantPaymentService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/service/PaymentExpirationService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/service/PaymentFinalizationService.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/payment/service/PaymentReconciliationService.java
@@ -105,6 +120,7 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/provider/PaystackProperties.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/provider/PaystackTransactionListResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/provider/PaystackTransactionResponse.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/MerchantReconciliationPageResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/MerchantReconciliationRunResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationRequest.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationRequestValidator.java

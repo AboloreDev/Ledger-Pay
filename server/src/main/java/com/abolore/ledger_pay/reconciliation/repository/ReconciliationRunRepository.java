@@ -10,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRun;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRunStatus;
 
@@ -34,12 +36,21 @@ public interface ReconciliationRunRepository extends JpaRepository<Reconciliatio
 
         // Merchant scoped
         @Query("""
-                        SELECT r FROM ReconciliationRun
-                        r WHERE r.merchant.id = :merchantId
+                        SELECT r FROM ReconciliationRun r
+                        JOIN FETCH r.merchant
+                        WHERE r.merchant.id = :merchantId
                         ORDER BY r.createdAt DESC
                         """)
-        Page<ReconciliationRun> findAllByMerchant_IdOrderByCreatedAtDesc(UUID merchantId, Pageable pageable);
+        Page<ReconciliationRun> findAllByMerchant_IdOrderByCreatedAtDesc(@Param("merchantId") UUID merchantId,
+                        Pageable pageable);
 
+        @Query("""
+                        SELECT r
+                        FROM ReconciliationRun r
+                        JOIN FETCH r.merchant
+                        WHERE r.id = :runId
+                        AND r.merchant.id = :merchantId
+                        """)
         Optional<ReconciliationRun> findByIdAndMerchant_Id(UUID runId, UUID merchantId);
 
         @Query("""

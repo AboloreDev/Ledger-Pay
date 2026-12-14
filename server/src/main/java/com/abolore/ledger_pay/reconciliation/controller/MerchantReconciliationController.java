@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationPageResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationRunResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationRequest;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.TransactionReconciliationResult;
@@ -28,53 +29,52 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/v1/merchant/reconciliations")
 public class MerchantReconciliationController {
 
-    private final MerchantReconciliationService merchantReconciliationService;
-    private final MerchantReconciliationHistoryService merchantReconciliationHistoryService;
+        private final MerchantReconciliationService merchantReconciliationService;
+        private final MerchantReconciliationHistoryService merchantReconciliationHistoryService;
 
-    public MerchantReconciliationController(
-            MerchantReconciliationService merchantReconciliationService,
-            MerchantReconciliationHistoryService merchantReconciliationHistoryService) {
-        this.merchantReconciliationService = merchantReconciliationService;
-        this.merchantReconciliationHistoryService = merchantReconciliationHistoryService;
-    }
+        public MerchantReconciliationController(
+                        MerchantReconciliationService merchantReconciliationService,
+                        MerchantReconciliationHistoryService merchantReconciliationHistoryService) {
+                this.merchantReconciliationService = merchantReconciliationService;
+                this.merchantReconciliationHistoryService = merchantReconciliationHistoryService;
+        }
 
-    @PostMapping
-    public ResponseEntity<TransactionReconciliationResult> reconcile(
-            @Valid @RequestBody ReconciliationRequest request,
-            Authentication authentication) {
+        @PostMapping
+        public ResponseEntity<TransactionReconciliationResult> reconcile(
+                        @Valid @RequestBody ReconciliationRequest request,
+                        Authentication authentication) {
 
-        MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
+                MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
 
-        TransactionReconciliationResult response = merchantReconciliationService.reconcile(
-                principal.merchantId(),
-                request.periodStart(),
-                request.periodEnd(),
-                principal.name());
+                TransactionReconciliationResult response = merchantReconciliationService.reconcile(
+                                principal.merchantId(),
+                                request.periodStart(),
+                                request.periodEnd(),
+                                principal.name());
 
-        return ResponseEntity.ok(response);
-    }
+                return ResponseEntity.ok(response);
+        }
 
-    @GetMapping
-    public ResponseEntity<Page<MerchantReconciliationRunResponse>> getHistory(
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
-            Authentication authentication) {
+        @GetMapping
+        public ResponseEntity<MerchantReconciliationPageResponse<MerchantReconciliationRunResponse>> getHistory(
+                        @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+                        Authentication authentication) {
 
-        MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
+                MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
 
-        return ResponseEntity.ok(
-                merchantReconciliationHistoryService.getMerchantRunHistory(
-                        principal.merchantId(), pageable));
-    }
+                return ResponseEntity.ok(
+                                merchantReconciliationHistoryService.getMerchantRunHistory(
+                                                principal.merchantId(), pageable));
+        }
 
-    @GetMapping("/{runId}")
-    public ResponseEntity<MerchantReconciliationRunResponse> getDetails(
-            @PathVariable UUID runId,
-            Authentication authentication) {
+        @GetMapping("/{runId}")
+        public ResponseEntity<MerchantReconciliationRunResponse> getDetails(
+                        @PathVariable UUID runId, Authentication authentication) {
 
-        MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
+                MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
 
-        return ResponseEntity.ok(
-                merchantReconciliationHistoryService.getSingleReconciliationDetails(
-                        runId, principal.merchantId()));
-    }
+                return ResponseEntity.ok(
+                                merchantReconciliationHistoryService.getSingleReconciliationDetails(
+                                                runId, principal.merchantId()));
+        }
 }

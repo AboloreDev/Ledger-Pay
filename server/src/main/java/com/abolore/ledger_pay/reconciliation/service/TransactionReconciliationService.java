@@ -90,17 +90,12 @@ public class TransactionReconciliationService {
                         int invalid = checked - valid;
 
                         TransactionReconciliationResult reconciliationResult = new TransactionReconciliationResult(
-                                        matchingSummary, checked, valid, invalid, journalResults);
+                                        matchingSummary, checked, valid, invalid, journalResults, true, "");
 
                         persistenceService.persistResultToDB(run, reconciliationResult);
 
                         // Return the combined result
-                        return new TransactionReconciliationResult(
-                                        matchingSummary,
-                                        checked,
-                                        valid,
-                                        invalid,
-                                        journalResults);
+                        return reconciliationResult;
                 } catch (Exception exception) {
                         run.fail(exception.getMessage());
                         runRepository.save(run);

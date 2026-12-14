@@ -14,6 +14,7 @@ public class MerchantProfileMapper {
                 principal.email(),
                 principal.name(),
                 principal.status(),
+                principal.role(),
                 principal.createdAt());
     }
 }

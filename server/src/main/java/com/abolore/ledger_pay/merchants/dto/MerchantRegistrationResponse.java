@@ -4,9 +4,9 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record MerchantRegistrationResponse(
-        UUID merchantId,
-        String name,
-        String email,
-        String status,
-        Instant createdAt) {
+                UUID merchantId,
+                String name,
+                String email,
+                String status,
+                Instant createdAt) {
 }

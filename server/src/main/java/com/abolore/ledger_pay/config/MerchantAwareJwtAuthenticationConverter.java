@@ -55,6 +55,7 @@ public class MerchantAwareJwtAuthenticationConverter implements Converter<Jwt, A
                 merchant.getEmail(),
                 merchant.getName(),
                 merchant.getStatus(),
+                merchant.getRole(),
                 merchant.getCreatedAt());
 
         return new UsernamePasswordAuthenticationToken(
