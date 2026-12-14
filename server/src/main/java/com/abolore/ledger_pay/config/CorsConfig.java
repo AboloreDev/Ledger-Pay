@@ -17,7 +17,8 @@ public class CorsConfig {
                 CorsConfiguration configuration = new CorsConfiguration();
 
                 configuration.setAllowedOriginPatterns(
-                                List.of("https://ledger-pay.lol", "https://ledger-pay.lol", "http://localhost:5173"));
+                                List.of("https://www.ledger-pay.lol", "https://ledger-pay.lol",
+                                                "http://localhost:5173"));
 
                 configuration.setAllowedMethods(
                                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
