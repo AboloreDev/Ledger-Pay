@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import AdminOverviewPage from "../features/dashboard/admin/pages/AdminOverviewPage";
 import AdminMerchantsPage from "../features/dashboard/admin/pages/AdminMerchantsPage";
 import TransactionsPage from "../features/dashboard/admin/pages/TransactionsPage";
@@ -25,8 +25,13 @@ export const router = createBrowserRouter([
   element: <AuthLayout />,
   children: [
     { path: "/login", element: <LoginPage /> },
+    {
+  path: "/",
+  element: <Navigate to="/login" replace />,
+},
     { path: "/register", element: <RegisterPage /> },
   ],
+  
 },
 
   {
