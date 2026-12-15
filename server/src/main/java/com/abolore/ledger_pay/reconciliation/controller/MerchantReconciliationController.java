@@ -1,5 +1,6 @@
 package com.abolore.ledger_pay.reconciliation.controller;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -19,6 +20,7 @@ import com.abolore.ledger_pay.merchants.dto.MerchantPrincipal;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationPageResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.MerchantReconciliationRunResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationRequest;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationResultResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.service.merchant.MerchantReconciliationHistoryService;
 import com.abolore.ledger_pay.reconciliation.service.merchant.MerchantReconciliationService;
@@ -76,5 +78,15 @@ public class MerchantReconciliationController {
                 return ResponseEntity.ok(
                                 merchantReconciliationHistoryService.getSingleReconciliationDetails(
                                                 runId, principal.merchantId()));
+        }
+
+        @GetMapping("/{runId}/results")
+        public ResponseEntity<List<ReconciliationResultResponse>> getResults(@PathVariable UUID runId,
+                        Authentication authentication) {
+
+                MerchantPrincipal principal = (MerchantPrincipal) authentication.getPrincipal();
+
+                return ResponseEntity.ok(
+                                merchantReconciliationService.getReconciliationResults(runId, principal.merchantId()));
         }
 }

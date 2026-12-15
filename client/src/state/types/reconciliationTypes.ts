@@ -72,3 +72,13 @@ export interface TransactionReconciliationResult {
   invalidJournalCount: number;
   journalResults: JournalReconciliationResult[];
 }
+
+export interface ReconciliationResultResponse {
+  id: string;
+  recordType: "PAYSTACK_TRANSACTION" | "INTERNAL_PAYMENT";
+  reference: string;
+  internalPaymentId: string | null;
+  matched: boolean;
+  discrepancies: string[];
+  createdAt: string;
+}

@@ -4,6 +4,7 @@ import { baseApi } from "./baseApi";
 import type {
   MerchantReconciliationRunResponse,
   ReconciliationRequest,
+  ReconciliationResultResponse,
   TransactionReconciliationResult,
 } from "../types/reconciliationTypes";
 
@@ -59,11 +60,22 @@ export const reconciliationApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [{ type: "Reconciliation", id: "LIST" }],
     }),
+    getReconciliationResults: builder.query<ReconciliationResultResponse[], string>({
+      query: (runId) => ({
+        url: `/merchant/reconciliations/${runId}/results`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, runId) => [
+        { type: "Reconciliation", id: runId },
+      ],
+    }),
   }),
+  
 });
 
 export const {
   useGetMerchantReconciliationRunsQuery,
   useGetMerchantReconciliationByIdQuery,
   useRunMerchantReconciliationMutation,
+  useGetReconciliationResultsQuery,
 } = reconciliationApi;

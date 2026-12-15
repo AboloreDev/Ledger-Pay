@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.abolore.ledger_pay.common.exceptions.DomainException;
 import com.abolore.ledger_pay.common.exceptions.ErrorCode;
@@ -17,10 +18,12 @@ import com.abolore.ledger_pay.payment.entity.PaymentStatus;
 import com.abolore.ledger_pay.reconciliation.dto.journal.JournalReconcliationResult;
 import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingResult;
 import com.abolore.ledger_pay.reconciliation.dto.payment.PaymentMatchingSummary;
+import com.abolore.ledger_pay.reconciliation.dto.reconciliation.ReconciliationResultResponse;
 import com.abolore.ledger_pay.reconciliation.dto.reconciliation.TransactionReconciliationResult;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRecordType;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationRun;
 import com.abolore.ledger_pay.reconciliation.entity.ReconciliationTriggerType;
+import com.abolore.ledger_pay.reconciliation.repository.ReconciliationResultRepository;
 import com.abolore.ledger_pay.reconciliation.repository.ReconciliationRunRepository;
 import com.abolore.ledger_pay.reconciliation.scheduler.MerchantReconciliationRunStarter;
 import com.abolore.ledger_pay.reconciliation.service.ReconciliationResultPersistenceService;
@@ -41,6 +44,7 @@ public class MerchantReconciliationService {
         private final MerchantReconciliationRunStarter merchantReconciliationRunStarter;
         private final ReconciliationResultPersistenceService persistenceService;
         private final ReconciliationRunRepository runRepository;
+        private final ReconciliationResultRepository reconciliationResultRepository;
 
         public MerchantReconciliationService(
                         PaymentMatchingService paymentMatchingService,
@@ -48,13 +52,15 @@ public class MerchantReconciliationService {
                         JournalReconciliationService journalReconciliationService,
                         MerchantReconciliationRunStarter merchantReconciliationRunStarter,
                         ReconciliationResultPersistenceService persistenceService,
-                        ReconciliationRunRepository runRepository) {
+                        ReconciliationRunRepository runRepository,
+                        ReconciliationResultRepository reconciliationResultRepository) {
                 this.paymentMatchingService = paymentMatchingService;
                 this.internalPaymentFetchService = internalPaymentFetchService;
                 this.journalReconciliationService = journalReconciliationService;
                 this.merchantReconciliationRunStarter = merchantReconciliationRunStarter;
                 this.persistenceService = persistenceService;
                 this.runRepository = runRepository;
+                this.reconciliationResultRepository = reconciliationResultRepository;
         }
 
         public TransactionReconciliationResult reconcile(UUID merchantId, Instant periodStart, Instant periodEnd,
@@ -121,6 +127,16 @@ public class MerchantReconciliationService {
                         runRepository.save(run);
                         throw exception;
                 }
+        }
+
+        @Transactional(readOnly = true)
+        public List<ReconciliationResultResponse> getReconciliationResults(UUID runId, UUID merchantId) {
+
+                return reconciliationResultRepository
+                                .findByReconciliationRun_IdAndReconciliationRun_Merchant_Id(runId, merchantId)
+                                .stream()
+                                .map(ReconciliationResultResponse::from)
+                                .toList();
         }
 
         private void validateMerchantPeriod(Instant periodStart, Instant periodEnd) {
