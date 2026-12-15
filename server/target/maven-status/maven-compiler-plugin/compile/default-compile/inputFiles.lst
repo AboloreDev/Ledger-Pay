@@ -125,6 +125,7 @@
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationRequest.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationRequestValidator.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationResultFactory.java
+/Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationResultResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/ReconciliationRunResponse.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/dto/reconciliation/TransactionReconciliationResult.java
 /Users/mac/Desktop/ledger-pay/server/src/main/java/com/abolore/ledger_pay/reconciliation/entity/ReconciliationRecordType.java

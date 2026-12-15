@@ -1,4 +1,3 @@
-
 import {
   Dialog,
   DialogContent,
@@ -34,7 +33,7 @@ export function ReconciliationResultsDialog({open,onOpenChange,runId}: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-slate-100">
+      <DialogContent className="grid-cols-1 w-[calc(100%-1.5rem)] max-h-[90dvh] max-w-5xl sm:max-w-5xl overflow-y-auto bg-slate-100 p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>Reconciliation Results</DialogTitle>
           <DialogDescription>
@@ -58,13 +57,13 @@ export function ReconciliationResultsDialog({open,onOpenChange,runId}: Props) {
           </div>
         ) : (
           <>
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
               <span>{results.length} records</span>
               {isFetching && <span>Refreshing...</span>}
             </div>
 
-            <div className="overflow-x-auto rounded-md border">
-              <Table>
+            <div className="w-full max-w-full min-w-0 overflow-x-auto rounded-md">
+              <Table className="min-w-[700px]">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Reference</TableHead>
@@ -98,7 +97,7 @@ export function ReconciliationResultsDialog({open,onOpenChange,runId}: Props) {
                         </Badge>
                       </TableCell>
 
-                      <TableCell className="min-w-[180px]">
+                      <TableCell className="min-w-[220px] whitespace-normal">
                         {result.discrepancies?.length ? (
                           <ul className="list-disc pl-4 space-y-1 text-sm text-destructive">
                             {result.discrepancies.map((item, index) => (
